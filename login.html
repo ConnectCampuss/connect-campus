@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Login to CampusConnect — Access your verified college notes, previous year question papers, subject threads, and private student chat."
+  />
+  <title>Login — CampusConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+  <div class="ambient-canvas" aria-hidden="true">
+    <span class="ambient-orb orb-purple"></span>
+    <span class="ambient-orb orb-cobalt"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <!-- Minimal Auth Topbar -->
+  <header class="auth-nav">
+    <div class="container auth-nav-inner">
+      <a href="index.html" class="brand" aria-label="CampusConnect Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="10" fill="#141226" />
+            <rect x="3" y="3" width="26" height="26" rx="8" fill="#7C3AED" />
+            <path d="M16 8.5L23.5 12.2L16 16L8.5 12.2L16 8.5Z" fill="#D9FF3F" />
+            <path d="M11 14.8V19.5C11 21 13.3 22.5 16 22.5C18.7 22.5 21 21 21 19.5V14.8L16 17.3L11 14.8Z" fill="#FAF8F5" />
+          </svg>
+        </span>
+        <span class="brand-text">Campus<span class="brand-accent">Connect</span></span>
+      </a>
+
+      <div class="auth-nav-right">
+        <a href="index.html" class="btn btn-ghost">&larr; Back to Home</a>
+        <a href="signup.html" class="btn btn-lime">Create Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="container">
+      <div class="auth-grid">
+        <!-- Left Expressive Showcase -->
+        <aside class="auth-showcase auth-showcase-login" aria-label="CampusConnect member highlights">
+          <span class="auth-showcase-bg-circle" aria-hidden="true"></span>
+
+          <div>
+            <span class="sticker sticker-lime">VERIFIED CAMPUS ACCESS</span>
+            <h1 class="auth-showcase-title">YOUR CAMPUS. BACK IN ONE TAB.</h1>
+            <p class="auth-showcase-sub">
+              Pick up right where you left off — saved PDFs, past semester papers, subject doubts, and batch rooms.
+            </p>
+          </div>
+
+          <div class="auth-feature-cards">
+            <div class="auth-preview-pill-card">
+              <div class="auth-pill-icon" aria-hidden="true">PDF</div>
+              <div class="auth-pill-card-copy">
+                <strong>Saved Subject Notes</strong>
+                <span>Instant access to unit PDFs &amp; cheat sheets</span>
+              </div>
+            </div>
+
+            <div class="auth-preview-pill-card">
+              <div class="auth-pill-icon icon-lavender" aria-hidden="true">PYQ</div>
+              <div class="auth-pill-card-copy">
+                <strong>Semester Paper Archive</strong>
+                <span>Mid-sem &amp; end-sem papers organized by branch</span>
+              </div>
+            </div>
+
+            <div class="auth-preview-pill-card">
+              <div class="auth-pill-icon" aria-hidden="true">#</div>
+              <div class="auth-pill-card-copy">
+                <strong>Private Campus Rooms</strong>
+                <span>Verified peers only — zero random outsiders</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-showcase-foot">
+            <span class="auth-mini-tag">.EDU VERIFIED</span>
+            <span class="auth-mini-tag">NOTES &amp; PYQS</span>
+            <span class="auth-mini-tag">STUDENT CHAT</span>
+          </div>
+        </aside>
+
+        <!-- Right Login Form Card -->
+        <section class="auth-card" aria-labelledby="loginHeading">
+          <div class="auth-card-head">
+            <span class="eyebrow-pill eyebrow-purple">WELCOME BACK</span>
+            <h2 class="auth-card-title" id="loginHeading">Sign in to CampusConnect</h2>
+            <p class="auth-card-subtitle">Enter your verified college email and password to continue.</p>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">College Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                class="form-control"
+                placeholder="you@college.edu"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Password</label>
+              <div class="password-field-wrap">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  minlength="6"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="loginPassword"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-options-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" checked />
+                <span>Keep me signed in</span>
+              </label>
+              <button type="button" class="auth-text-link" id="forgotPasswordBtn">
+                Forgot password?
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-electric btn-lg btn-full">
+              Login to CampusConnect
+            </button>
+
+            <div class="form-feedback" id="authFeedback" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <div class="auth-divider">NEW TO CAMPUSCONNECT?</div>
+
+          <p class="auth-switch-footer">
+            Don't have a student account yet? <a href="signup.html">Create one with your college ID &rarr;</a>
+          </p>
+
+          <p class="auth-preview-note">
+            Frontend UI Preview — Backend login authentication will be connected in the next phase.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="js/auth.js"></script>
+</body>
+</html>

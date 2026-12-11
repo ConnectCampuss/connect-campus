@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="CampusConnect — Everything happening around your campus, all in one place. Share academic notes, explore previous year question papers, join subject discussions, and chat with verified college peers."
+  />
+  <title>CampusConnect — Your Campus. Your World.</title>
+
+  <!-- Google Fonts: Bricolage Grotesque, Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Abstract Ambient Shapes -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <span class="ambient-orb orb-purple"></span>
+    <span class="ambient-orb orb-cobalt"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <!-- MODERN MINIMAL NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="CampusConnect Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="10" fill="#141226" />
+            <rect x="3" y="3" width="26" height="26" rx="8" fill="#7C3AED" />
+            <path d="M16 8.5L23.5 12.2L16 16L8.5 12.2L16 8.5Z" fill="#D9FF3F" />
+            <path d="M11 14.8V19.5C11 21 13.3 22.5 16 22.5C18.7 22.5 21 21 21 19.5V14.8L16 17.3L11 14.8Z" fill="#FAF8F5" />
+          </svg>
+        </span>
+        <span class="brand-text">Campus<span class="brand-accent">Connect</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#notes-sharing" class="nav-link" data-nav="notes" data-filter-jump="notes">Notes</a>
+        <a href="#question-papers" class="nav-link" data-nav="papers" data-filter-jump="papers">Papers</a>
+        <a href="#student-discussions" class="nav-link" data-nav="discussions" data-filter-jump="discussions">Discussions</a>
+        <a href="#private-chat" class="nav-link" data-nav="chat">Chat</a>
+        <a href="#how-it-works" class="nav-link" data-nav="how">How It Works</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">
+          Login
+        </a>
+        <a href="signup.html" class="btn btn-lime">
+          Sign Up
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="container mobile-drawer-inner">
+        <a href="#home" class="mobile-nav-link" data-nav="home">Home</a>
+        <a href="#notes-sharing" class="mobile-nav-link" data-filter-jump="notes">Notes Sharing</a>
+        <a href="#question-papers" class="mobile-nav-link" data-filter-jump="papers">Question Papers</a>
+        <a href="#student-discussions" class="mobile-nav-link" data-filter-jump="discussions">Discussions</a>
+        <a href="#private-chat" class="mobile-nav-link">Private Chat</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <div class="mobile-drawer-actions">
+          <a href="login.html" class="btn btn-outline btn-full">
+            Login
+          </a>
+          <a href="signup.html" class="btn btn-lime btn-full">
+            Sign Up
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: BOLD, ASYMMETRIC & LAYERED -->
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <div class="hero-stickers" aria-label="Campus status badges">
+            <span class="sticker sticker-lime">VERIFIED .EDU ONLY</span>
+            <span class="sticker sticker-lavender">NOTES • PYQS • CHAT</span>
+          </div>
+
+          <h1 class="hero-title">
+            YOUR CAMPUS.<br />
+            <span class="hero-title-highlight">YOUR WORLD.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Everything happening around your campus, all in one place.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#search-section" class="btn btn-electric btn-lg">
+              <span>Explore the Campus</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="signup.html" class="btn btn-cobalt btn-lg">
+              Join the Community
+            </a>
+          </div>
+
+          <div class="hero-ticker-pills" aria-label="Core campus spaces">
+            <a href="#notes-sharing" class="mini-pill">Notes Vault</a>
+            <a href="#question-papers" class="mini-pill">Exam Archive</a>
+            <a href="#student-discussions" class="mini-pill">Subject Threads</a>
+            <a href="#private-chat" class="mini-pill">Student Chat</a>
+          </div>
+        </div>
+
+        <!-- Asymmetric Layered Visual Stage -->
+        <div class="hero-stage reveal" data-delay="120" aria-label="Interactive preview of CampusConnect spaces">
+          <div class="stage-backdrop-shape shape-purple" aria-hidden="true"></div>
+          <div class="stage-backdrop-shape shape-cobalt" aria-hidden="true"></div>
+
+          <!-- Main Layered Campus Board -->
+          <div class="stage-board">
+            <div class="stage-board-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="stage-board-tag">CAMPUS FEED • LIVE SPACE</span>
+            </div>
+
+            <div class="stage-note-spotlight">
+              <div class="spotlight-head">
+                <span class="badge-pdf-lime">PDF DROP</span>
+                <span class="spotlight-sem">Sem 3 • CSE</span>
+              </div>
+              <p class="spotlight-title">Data Structures &amp; Algorithms — Complete Unit Notes</p>
+              <p class="spotlight-desc">Trees, Graphs, DP dry-runs and complexity cheat sheets shared by Rohan S.</p>
+            </div>
+
+            <div class="stage-mini-grid">
+              <div class="stage-mini-box box-cobalt">
+                <span class="mini-box-label">PYQ ARCHIVE</span>
+                <p class="mini-box-title">Operating Systems End-Sem (2025)</p>
+              </div>
+              <div class="stage-mini-box box-lavender">
+                <span class="mini-box-label">DISCUSSION</span>
+                <p class="mini-box-title">TCP Congestion Control Walkthrough</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Card 1: Sticker Tag -->
+          <div class="floating-card float-sticker-card" aria-hidden="true">
+            <span class="float-dot-pulse"></span>
+            <span>College ID Verified</span>
+          </div>
+
+          <!-- Floating Card 2: Chat Bubble -->
+          <div class="floating-card float-chat-card">
+            <div class="chat-bubble-avatars" aria-hidden="true">
+              <span class="bubble-av av-purple">AN</span>
+              <span class="bubble-av av-cobalt">KR</span>
+            </div>
+            <div>
+              <p class="float-card-title">CSE Study Lounge</p>
+              <p class="float-card-sub">"Uploaded the DBMS ER cheat sheet!"</p>
+            </div>
+          </div>
+
+          <!-- Floating Card 3: Acid Lime Sticker -->
+          <div class="floating-card float-pyq-sticker" aria-hidden="true">
+            <span>2025 EXAM PACK</span>
+            <strong>CS402 • MA301</strong>
+          </div>
+
+          <!-- Rotating Studio Stamp -->
+          <div class="hero-spin-stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="94" height="94">
+              <defs>
+                <path id="stampCircle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <circle cx="60" cy="60" r="54" fill="#D9FF3F" stroke="#141226" stroke-width="2" />
+              <text fill="#141226" font-size="10.2" font-weight="700" font-family="Space Grotesk, sans-serif" letter-spacing="2.2">
+                <textPath href="#stampCircle">CAMPUS ONLY • VERIFIED • </textPath>
+              </text>
+              <circle cx="60" cy="60" r="14" fill="#7C3AED" stroke="#141226" stroke-width="2" />
+              <path d="M55 60l3.5 3.5L65 56" stroke="#D9FF3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH BAR & CREATIVE RESOURCE CARDS -->
+    <section class="search-section" id="search-section">
+      <div class="container">
+        <div class="search-panel reveal">
+          <div class="search-panel-top">
+            <div>
+              <span class="eyebrow-pill eyebrow-cobalt">INSTANT DISCOVERY</span>
+              <h2 class="section-heading">Search notes, papers &amp; campus threads</h2>
+            </div>
+            <p class="search-panel-note">Filter across uploaded PDFs, past semester exams, and active subject discussions.</p>
+          </div>
+
+          <form class="search-bar-wrap" id="resourceSearchForm" role="search">
+            <label for="resourceSearchInput" class="sr-only">Search notes, subjects or question papers</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="resourceSearchInput"
+              class="search-input"
+              placeholder="Search notes, subjects or question papers..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>
+              &times;
+            </button>
+            <button type="submit" class="btn btn-electric search-submit">Search</button>
+          </form>
+
+          <div class="search-filters-row">
+            <div class="search-filters" role="tablist" aria-label="Resource categories">
+              <button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true">
+                All Drops
+              </button>
+              <button type="button" class="filter-chip" data-filter="notes" role="tab" aria-selected="false">
+                Notes
+              </button>
+              <button type="button" class="filter-chip" data-filter="papers" role="tab" aria-selected="false">
+                Question Papers
+              </button>
+              <button type="button" class="filter-chip" data-filter="discussions" role="tab" aria-selected="false">
+                Discussions
+              </button>
+            </div>
+
+            <div class="quick-prompts" aria-label="Quick search suggestions">
+              <span class="quick-label">Try:</span>
+              <button type="button" class="quick-chip" data-quick-search="DSA">DSA</button>
+              <button type="button" class="quick-chip" data-quick-search="Operating">OS 2025</button>
+              <button type="button" class="quick-chip" data-quick-search="DBMS">DBMS</button>
+              <button type="button" class="quick-chip" data-quick-search="TCP">Networks</button>
+            </div>
+          </div>
+
+          <!-- Creative Resource Cards Grid -->
+          <div class="resource-preview-grid" id="resourceResultsGrid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. NOTES SHARING + LATEST ACADEMIC UPLOADS (Asymmetric Editorial Layout) -->
+    <section class="section notes-section" id="notes-sharing">
+      <div class="container">
+        <div class="asymmetric-intro reveal">
+          <div class="intro-left">
+            <span class="eyebrow-pill eyebrow-lime">01 / NOTES SHARING</span>
+            <h2 class="display-section-title">Latest academic uploads, straight from class.</h2>
+          </div>
+          <div class="intro-right">
+            <p class="section-copy">
+              Upload and download subject-wise lecture PDFs, handwritten unit summaries, and formula packs organized by department and semester.
+            </p>
+            <div class="intro-actions">
+              <a href="signup.html" class="btn btn-electric">
+                Share Your Notes
+              </a>
+              <a href="#search-section" class="btn btn-outline" data-filter-jump="notes">
+                Filter Notes
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes-grid" id="latestNotesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. PREVIOUS YEAR QUESTION PAPERS (Expressive Cobalt Block) -->
+    <section class="section papers-section" id="question-papers">
+      <div class="container">
+        <div class="papers-shell reveal">
+          <div class="papers-header">
+            <div>
+              <span class="eyebrow-pill eyebrow-light">02 / PREVIOUS YEAR QUESTION PAPERS</span>
+              <h2 class="display-section-title text-white">Crack the exam pattern before exam week.</h2>
+              <p class="papers-subtitle">
+                Browse mid-semester and end-semester archives tagged by semester, subject code, and branch.
+              </p>
+            </div>
+            <a href="#search-section" class="btn btn-lime" data-filter-jump="papers">
+              Explore Paper Archive
+            </a>
+          </div>
+
+          <div class="papers-grid" id="recentPapersGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDENT DISCUSSIONS (Community Discussion Previews) -->
+    <section class="section discussions-section" id="student-discussions">
+      <div class="container">
+        <div class="discussions-layout">
+          <div class="discussions-sidebar reveal">
+            <span class="eyebrow-pill eyebrow-purple">03 / STUDENT DISCUSSIONS</span>
+            <h2 class="display-section-title">Ask weird doubts. Get real peer breakdowns.</h2>
+            <p class="section-copy">
+              Skip silent forums. Start a subject thread, attach a problem step, and get clear explanations from seniors and classmates who just took the course.
+            </p>
+
+            <div class="sticker-callout">
+              <strong>Subject-Tagged Threads</strong>
+              <p>Every question stays organized under its course code so future batches can learn from it too.</p>
+            </div>
+
+            <button type="button" class="btn btn-cobalt" data-modal-open="ask-doubt">
+              Ask a Doubt
+            </button>
+          </div>
+
+          <div class="discussions-feed" id="discussionsFeed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRIVATE STUDENT CHAT (Interactive Channel Preview) -->
+    <section class="section chat-section" id="private-chat">
+      <div class="container">
+        <div class="chat-showcase reveal">
+          <div class="chat-copy">
+            <span class="eyebrow-pill eyebrow-lime">04 / PRIVATE STUDENT CHAT</span>
+            <h2 class="display-section-title">Campus rooms &amp; DMs without random outsiders.</h2>
+            <p class="section-copy">
+              Switch between batch study rooms, lab project groups, and direct peer messages — built exclusively for verified students at your college.
+            </p>
+
+            <div class="chat-room-switcher" role="tablist" aria-label="Sample campus chat channels">
+              <button type="button" class="room-pill active" data-chat-room="os-prep" role="tab" aria-selected="true">
+                # os-exam-prep
+              </button>
+              <button type="button" class="room-pill" data-chat-room="dbms-lab" role="tab" aria-selected="false">
+                # dbms-lab-help
+              </button>
+              <button type="button" class="room-pill" data-chat-room="project-squad" role="tab" aria-selected="false">
+                # hackathon-team
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Chat UI Mockup -->
+          <div class="chat-window" aria-live="polite">
+            <div class="chat-window-header">
+              <div>
+                <span class="chat-room-badge">VERIFIED ROOM</span>
+                <h3 class="chat-window-title" id="chatRoomTitle"># os-exam-prep</h3>
+              </div>
+              <span class="chat-status-pill">Campus Only</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessagesContainer"></div>
+
+            <div class="chat-quick-replies" aria-label="Quick reply suggestions">
+              <button type="button" class="quick-reply-chip" data-quick-reply="Drop the PDF link!">Drop the PDF link!</button>
+              <button type="button" class="quick-reply-chip" data-quick-reply="Heading to the library now">Heading to the library</button>
+              <button type="button" class="quick-reply-chip" data-quick-reply="Anyone solved Q4?">Anyone solved Q4?</button>
+            </div>
+
+            <form class="chat-composer" id="chatPreviewForm">
+              <label for="chatPreviewInput" class="sr-only">Type a preview message</label>
+              <input
+                type="text"
+                id="chatPreviewInput"
+                class="chat-composer-input"
+                placeholder="Try sending a quick message in preview..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-lime chat-send-btn">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-center-head reveal">
+          <span class="eyebrow-pill eyebrow-lavender">HOW IT WORKS</span>
+          <h2 class="display-section-title">From campus signup to exam-ready in three moves.</h2>
+          <p class="section-copy">
+            No cluttered menus. Verify your student identity once and unlock your entire college network.
+          </p>
+        </div>
+
+        <div class="steps-grid" id="stepsGrid"></div>
+      </div>
+    </section>
+
+    <!-- EXPRESSIVE CTA BANNER -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-poster reveal">
+          <div class="cta-poster-copy">
+            <span class="sticker sticker-lime">EXCLUSIVE TO YOUR COLLEGE</span>
+            <h2>Your notes, your seniors, your squad — all in one tab.</h2>
+          </div>
+          <div class="cta-poster-actions">
+            <a href="signup.html" class="btn btn-lime btn-lg">
+              Join the Community
+            </a>
+            <a href="#search-section" class="btn btn-outline-light btn-lg">
+              Explore the Campus
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODERN FOOTER -->
+  <footer class="footer" id="about-us">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-block">
+          <a href="#home" class="brand footer-brand" aria-label="CampusConnect Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="10" fill="#D9FF3F" />
+                <path d="M16 8.5L23.5 12.2L16 16L8.5 12.2L16 8.5Z" fill="#141226" />
+                <path d="M11 14.8V19.5C11 21 13.3 22.5 16 22.5C18.7 22.5 21 21 21 19.5V14.8L16 17.3L11 14.8Z" fill="#7C3AED" />
+              </svg>
+            </span>
+            <span class="brand-text">Campus<span class="brand-lime">Connect</span></span>
+          </a>
+          <p class="footer-tagline">
+            Everything happening around your campus, all in one place. Notes, past papers, discussions, and private student chat.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Spaces</h3>
+          <ul class="footer-list">
+            <li><a href="#notes-sharing">Notes Sharing</a></li>
+            <li><a href="#question-papers">Previous Year Papers</a></li>
+            <li><a href="#student-discussions">Student Discussions</a></li>
+            <li><a href="#private-chat">Private Student Chat</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Platform</h3>
+          <ul class="footer-list">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><button type="button" class="footer-link-btn" data-modal-open="about">About Us</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal-open="contact">Contact</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal-open="privacy">Privacy Policy</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Socials</h3>
+          <p class="footer-social-note">Campus stories, drops &amp; community highlights.</p>
+          <div class="social-links">
+            <a href="#social-instagram" class="social-btn" aria-label="CampusConnect on Instagram" data-toast="Opening CampusConnect Instagram preview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#social-linkedin" class="social-btn" aria-label="CampusConnect on LinkedIn" data-toast="Opening CampusConnect LinkedIn preview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#social-x" class="social-btn" aria-label="CampusConnect on X" data-toast="Opening CampusConnect X preview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+              </svg>
+            </a>
+            <a href="#social-discord" class="social-btn" aria-label="CampusConnect on Discord" data-toast="Opening CampusConnect Discord preview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> CampusConnect. Built for verified college communities.</p>
+        <p class="footer-preview-badge">Frontend Experience • No Backend Connected Yet</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+        &times;
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Sign up for CampusConnect — Register with your college details to access notes, previous year question papers, subject threads, and private campus chat."
+  />
+  <title>Sign Up — CampusConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+  <div class="ambient-canvas" aria-hidden="true">
+    <span class="ambient-orb orb-purple"></span>
+    <span class="ambient-orb orb-cobalt"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <!-- Minimal Auth Topbar -->
+  <header class="auth-nav">
+    <div class="container auth-nav-inner">
+      <a href="index.html" class="brand" aria-label="CampusConnect Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="10" fill="#141226" />
+            <rect x="3" y="3" width="26" height="26" rx="8" fill="#7C3AED" />
+            <path d="M16 8.5L23.5 12.2L16 16L8.5 12.2L16 8.5Z" fill="#D9FF3F" />
+            <path d="M11 14.8V19.5C11 21 13.3 22.5 16 22.5C18.7 22.5 21 21 21 19.5V14.8L16 17.3L11 14.8Z" fill="#FAF8F5" />
+          </svg>
+        </span>
+        <span class="brand-text">Campus<span class="brand-accent">Connect</span></span>
+      </a>
+
+      <div class="auth-nav-right">
+        <a href="index.html" class="btn btn-ghost">&larr; Back to Home</a>
+        <a href="login.html" class="btn btn-outline">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="container">
+      <div class="auth-grid">
+        <!-- Left Expressive Onboarding Showcase -->
+        <aside class="auth-showcase auth-showcase-signup" aria-label="Campus onboarding steps">
+          <span class="auth-showcase-bg-circle" aria-hidden="true"></span>
+
+          <div>
+            <span class="sticker sticker-lime">STUDENT-ONLY NETWORK</span>
+            <h1 class="auth-showcase-title">JOIN YOUR COLLEGE SPACE.</h1>
+            <p class="auth-showcase-sub">
+              One verified profile unlocks lecture notes, previous year papers, and real discussions with classmates from your campus.
+            </p>
+          </div>
+
+          <div class="auth-feature-cards">
+            <div class="auth-preview-pill-card">
+              <div class="auth-pill-icon" aria-hidden="true">01</div>
+              <div class="auth-pill-card-copy">
+                <strong>Add College Details</strong>
+                <span>Pick your branch and semester for tailored drops</span>
+              </div>
+            </div>
+
+            <div class="auth-preview-pill-card">
+              <div class="auth-pill-icon icon-lavender" aria-hidden="true">02</div>
+              <div class="auth-pill-card-copy">
+                <strong>Verify College Identity</strong>
+                <span>Institutional email or ID keeps outsiders out</span>
+              </div>
+            </div>
+
+            <div class="auth-preview-pill-card">
+              <div class="auth-pill-icon" aria-hidden="true">03</div>
+              <div class="auth-pill-card-copy">
+                <strong>Unlock Full Campus Hub</strong>
+                <span>Download PDFs, solve doubts &amp; chat in batch rooms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-showcase-foot">
+            <span class="auth-mini-tag">ZERO SPAM</span>
+            <span class="auth-mini-tag">DEPARTMENT SORTED</span>
+            <span class="auth-mini-tag">FREE FOR STUDENTS</span>
+          </div>
+        </aside>
+
+        <!-- Right Sign Up Form Card -->
+        <section class="auth-card" aria-labelledby="signupHeading">
+          <div class="auth-card-head">
+            <span class="eyebrow-pill eyebrow-lime">CREATE STUDENT PROFILE</span>
+            <h2 class="auth-card-title" id="signupHeading">Join CampusConnect</h2>
+            <p class="auth-card-subtitle">Fill in your college details to set up your verified student account.</p>
+          </div>
+
+          <form id="signupForm" novalidate>
+            <div class="auth-form-row">
+              <div class="form-group">
+                <label class="form-label" for="signupName">Full Name</label>
+                <input
+                  type="text"
+                  id="signupName"
+                  name="fullName"
+                  class="form-control"
+                  placeholder="e.g., Ananya Sharma"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signupCollege">College / University</label>
+                <input
+                  type="text"
+                  id="signupCollege"
+                  name="college"
+                  class="form-control"
+                  placeholder="e.g., NIT Trichy"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="auth-form-row">
+              <div class="form-group">
+                <label class="form-label" for="signupDepartment">Department / Branch</label>
+                <select id="signupDepartment" name="department" class="form-control form-select" required>
+                  <option value="">Select branch</option>
+                  <option value="CSE">Computer Science (CSE)</option>
+                  <option value="IT">Information Technology (IT)</option>
+                  <option value="ECE">Electronics &amp; Comm. (ECE)</option>
+                  <option value="ME">Mechanical Engineering (ME)</option>
+                  <option value="CE">Civil Engineering (CE)</option>
+                  <option value="AIDS">AI &amp; Data Science</option>
+                  <option value="HUM">Humanities &amp; Commerce</option>
+                  <option value="OTHER">Other Department</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signupSemester">Current Semester</label>
+                <select id="signupSemester" name="semester" class="form-control form-select" required>
+                  <option value="">Select semester</option>
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signupEmail">College Email</label>
+              <input
+                type="email"
+                id="signupEmail"
+                name="email"
+                class="form-control"
+                placeholder="you@college.edu"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="auth-form-row">
+              <div class="form-group">
+                <label class="form-label" for="signupPassword">Password</label>
+                <div class="password-field-wrap">
+                  <input
+                    type="password"
+                    id="signupPassword"
+                    name="password"
+                    class="form-control"
+                    placeholder="Min. 6 characters"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle-btn"
+                    data-toggle-password="signupPassword"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div class="strength-meter" id="strengthMeter" aria-live="polite">
+                  <div class="strength-bar-track">
+                    <div class="strength-bar-fill" id="strengthBarFill"></div>
+                  </div>
+                  <span class="strength-text" id="strengthText">Use 6+ characters with numbers</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signupConfirm">Confirm Password</label>
+                <div class="password-field-wrap">
+                  <input
+                    type="password"
+                    id="signupConfirm"
+                    name="confirmPassword"
+                    class="form-control"
+                    placeholder="Re-enter password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle-btn"
+                    data-toggle-password="signupConfirm"
+                    aria-label="Show confirm password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="auth-options-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="agreeTerms" required />
+                <span>I confirm I am a student and accept the campus community guidelines.</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-lime btn-lg btn-full">
+              Create Student Account
+            </button>
+
+            <div class="form-feedback" id="authFeedback" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <div class="auth-divider">ALREADY VERIFIED?</div>
+
+          <p class="auth-switch-footer">
+            Already have an account? <a href="login.html">Login here &rarr;</a>
+          </p>
+
+          <p class="auth-preview-note">
+            Frontend UI Preview — Backend registration &amp; college ID verification will be connected in the next phase.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="js/auth.js"></script>
+</body>
+</html>
