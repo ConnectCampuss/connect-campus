@@ -1,8 +1,9 @@
 /* ==========================================================================
-   CampusConnect — Login & Sign Up Client-Side UI Controller (Preview Only)
+   CampusConnect — Login & Sign Up Client-Side UI Controller
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const storage = window.CampusStorage;
   const loginForm = document.getElementById("loginForm");
   const signupForm = document.getElementById("signupForm");
   const feedbackEl = document.getElementById("authFeedback");
@@ -29,10 +30,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3400);
   }
 
-  function showFeedback(type, message) {
+  function showFeedback(type, message, includeHubLink = false) {
     if (!feedbackEl) return;
     feedbackEl.className = `form-feedback ${type === "error" ? "is-error" : "is-success"}`;
     feedbackEl.textContent = message;
+    if (includeHubLink) {
+      const link = document.createElement("a");
+      link.href = "index.html";
+      link.className = "btn btn-lime btn-full";
+      link.style.marginTop = "0.75rem";
+      link.textContent = "Open Your College Hub →";
+      feedbackEl.appendChild(link);
+    }
     feedbackEl.hidden = false;
   }
 
@@ -44,6 +53,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function inferCollegeFromEmail(email) {
+    const domain = (email.split("@")[1] || "").toLowerCase();
+    if (domain.includes("nitt.edu")) return { id: "nit-trichy", name: "NIT Trichy", domain };
+    if (domain.includes("vit")) return { id: "vit-vellore", name: "VIT Vellore", domain };
+    if (domain.includes("dtu")) return { id: "dtu-delhi", name: "DTU Delhi", domain };
+    if (domain.includes("bits")) return { id: "bits-pilani", name: "BITS Pilani", domain };
+    return null;
   }
 
   // Password Show / Hide Toggle
@@ -100,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Login Form Submit (Frontend Validation & Preview)
+  // Login Form Submit
   if (loginForm) {
     loginForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -121,15 +139,32 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      showFeedback(
-        "success",
-        `Welcome preview for ${email}! Backend authentication will connect in the next phase.`
-      );
-      showToast("Login form validated (UI Preview)");
+      if (storage && typeof storage.saveState === "function") {
+        const current = storage.getState();
+        const inferred = inferCollegeFromEmail(email);
+        const existingProfile = current.studentProfile || {};
+        const targetCollegeId = inferred
+          ? inferred.id
+          : existingProfile.collegeId || current.activeCollegeId || "nit-trichy";
+
+        storage.saveState({
+          activeCollegeId: targetCollegeId,
+          studentProfile: {
+            ...existingProfile,
+            fullName: existingProfile.fullName || email.split("@")[0],
+            email,
+            collegeId: targetCollegeId,
+            collegeName: (inferred && inferred.name) || existingProfile.collegeName || "NIT Trichy",
+          },
+        });
+      }
+
+      showFeedback("success", `Signed in as ${email}. Your college workspace is ready!`, true);
+      showToast("Logged in to your college space");
     });
   }
 
-  // Sign Up Form Submit (Frontend Validation & Preview)
+  // Sign Up Form Submit
   if (signupForm) {
     signupForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -184,11 +219,42 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      if (storage && typeof storage.saveState === "function") {
+        const collegeId = storage.slugifyCollege(college);
+        const presetIds = new Set(["nit-trichy", "vit-vellore", "dtu-delhi", "bits-pilani"]);
+        storage.saveState((prev) => {
+          const customColleges = Array.isArray(prev.customColleges) ? [...prev.customColleges] : [];
+          if (!presetIds.has(collegeId) && !customColleges.some((c) => c.id === collegeId)) {
+            customColleges.push({
+              id: collegeId,
+              name: college,
+              shortName: college,
+              domain: email.split("@")[1] || "college.edu",
+              city: "Campus Hub",
+            });
+          }
+          return {
+            ...prev,
+            activeCollegeId: collegeId,
+            customColleges,
+            studentProfile: {
+              fullName,
+              collegeId,
+              collegeName: college,
+              department,
+              semester: `Semester ${semester}`,
+              email,
+            },
+          };
+        });
+      }
+
       showFeedback(
         "success",
-        `Profile preview ready for ${fullName} (${department}, Sem ${semester})! Backend verification will connect next.`
+        `Welcome ${fullName}! Your ${college} workspace (${department}, Sem ${semester}) is active.`,
+        true
       );
-      showToast("Student account preview created!");
+      showToast(`Joined ${college} workspace!`);
     });
   }
 });
